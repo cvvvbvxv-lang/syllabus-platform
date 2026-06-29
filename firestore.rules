@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSystem() {
+      return isSignedIn() && request.auth.token.email == "system@syllabusplatform.local";
+    }
+
+    // Teachers Collection
+    match /teachers/{teacherId} {
+      allow read, write: if isSystem();
+    }
+
+    // Students Collection
+    match /students/{studentId} {
+      allow read, write: if isSystem();
+    }
+
+    // Syllabus Collection
+    match /syllabus/{syllabusId} {
+      allow read, write: if isSystem();
+    }
+
+    // Progress Collection
+    match /progress/{progressId} {
+      allow read, write: if isSystem();
+    }
+  }
+}

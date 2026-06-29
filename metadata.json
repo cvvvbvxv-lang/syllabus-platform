@@ -1,0 +1,6 @@
+{
+  "name": "Syllabus and Progress Tracking Platform",
+  "description": "A robust platform for students to track syllabus progress and grades, and for teachers to manage syllabus, grades, and student credentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

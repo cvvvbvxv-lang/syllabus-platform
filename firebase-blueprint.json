@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher profile in the school management platform",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student credential and class association",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "name": { "type": "string" },
+        "passcode": { "type": "string" },
+        "className": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "name", "passcode", "className", "teacherId", "createdAt"]
+    },
+    "Syllabus": {
+      "title": "Syllabus Item",
+      "description": "Syllabus item detailing subjects, topics, and references",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "resources": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subject", "title", "description", "teacherId", "createdAt"]
+    },
+    "Progress": {
+      "title": "Student Progress and Grade Record",
+      "description": "Tracks student completion status, grade, and feedback for a syllabus item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "syllabusId": { "type": "string" },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "grade": { "type": "string" },
+        "feedback": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "syllabusId", "status", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "teachers": {
+      "schema": "Teacher",
+      "description": "Registered teachers in the system"
+    },
+    "students": {
+      "schema": "Student",
+      "description": "Registered students, indexed by studentId"
+    },
+    "syllabus": {
+      "schema": "Syllabus",
+      "description": "Syllabus topics for coursework"
+    },
+    "progress": {
+      "schema": "Progress",
+      "description": "Syllabus progress, status, and grades for students"
+    }
+  }
+}
